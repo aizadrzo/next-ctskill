@@ -12,12 +12,13 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "marketing": "@/marketing",
     "components": "@/components",
     "utils": "@/lib/utils",
     "ui": "@/components/ui",
     "lib": "@/lib",
     "hooks": "@/hooks"
   },
-  "registries": {}
+  "registries": {
+    "@kibo-ui": "https://www.kibo-ui.com/r/{name}.json"
+  }
 }
