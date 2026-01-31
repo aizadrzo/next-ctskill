@@ -93,3 +93,31 @@ export const featuresServices = [
     iconColor: "magenta",
   },
 ] as const;
+
+export const awards = [
+  {
+    id: 1,
+    logo: "/awards/logo.svg",
+    alt: "Award 1",
+  },
+  {
+    id: 2,
+    logo: "/awards/logo-1.svg",
+    alt: "Award 1",
+  },
+  {
+    id: 3,
+    logo: "/awards/logo-2.svg",
+    alt: "Award 2",
+  },
+  {
+    id: 4,
+    logo: "/awards/logo-3.svg",
+    alt: "Award 3",
+  },
+  {
+    id: 5,
+    logo: "/awards/logo-4.svg",
+    alt: "Award 4",
+  },
+];

@@ -8,7 +8,13 @@ import {
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Play } from "lucide-react";
 import { ContactForm, UploadCV, UploadVacancy } from "@/components/forms";
-import { introServices, coreValues, featuresServices } from "./data";
+import { introServices, coreValues, featuresServices, awards } from "./data";
+import {
+  Marquee,
+  MarqueeContent,
+  MarqueeFade,
+  MarqueeItem,
+} from "@/components/kibo-ui/marquee";
 
 export default function Home() {
   return (
@@ -17,6 +23,16 @@ export default function Home() {
       <HeroSection />
       {/* Homepage Intro Section */}
       <section className="relative bg-neutral-white-100 py-16 sm:py-20 lg:py-[80px]">
+        {/* Triangle Edge Decoration - Bottom */}
+        <div className="absolute bottom-0 left-0 w-full h-[120px] z-10">
+          <Image
+            src="/decorations/separation-triangle.svg"
+            alt="Triangle Edge"
+            fill
+            className="object-cover scale-x-[-1] scale-y-[-1]"
+          />
+        </div>
+
         {/* Group 1 Background */}
         <div className="absolute top-[-43px] right-[100px] w-[676px] h-[670px] hidden z-0 lg:block">
           <Image
@@ -79,9 +95,18 @@ export default function Home() {
       <section className="relative bg-primary-10 py-16 sm:py-20 lg:py-24">
         <div className="container mx-auto px-6 sm:px-10 lg:px-[100px] z-10">
           {/* Main Container */}
-          <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-[184px]">
+          <div className="relative flex flex-col lg:flex-row justify-between gap-12 lg:gap-[184px]">
+            {/* Dots Background Pattern */}
+            <div className="absolute top-[-80px] left-[-60px] w-[500px] h-[320px] z-0">
+              <Image
+                src="/decorations/dots.svg"
+                alt="Dots Pattern"
+                fill
+                className="object-contain"
+              />
+            </div>
             {/* Left Side - Why CT Skills Card */}
-            <div className="w-full lg:w-[400px] h-fit bg-neutral-white-100 border border-neutral-black-30 rounded-lg flex-shrink-0">
+            <div className="relative z-10 w-full lg:w-[400px] h-fit bg-neutral-white-100 border border-neutral-black-30 rounded-lg flex-shrink-0">
               <div className="p-8 space-y-8">
                 <div className="space-y-4">
                   <h4 className="text-2xl font-semibold text-neutral-black-100">
@@ -127,25 +152,50 @@ export default function Home() {
       <section className="bg-primary-10 pt-16 sm:pt-20 lg:pt-[100px]">
         <div className="container mx-auto px-6 sm:px-10">
           <div className="flex flex-col items-center gap-10 sm:gap-12">
-            <h6 className="text-sm font-normal text-primary-60 uppercase tracking-wider">
+            <h6 className="text-sm font-semibold text-primary-60 uppercase tracking-wider">
               ACCREDITATIONS & AWARDS
             </h6>
 
-            {/* Awards Carousel Placeholder */}
-            <div className="w-full h-10 bg-neutral-black-10 rounded flex items-center justify-center">
-              <p className="text-base text-neutral-black-50">Awards Carousel</p>
+            {/* Awards Carousel */}
+            <div className="w-full h-10">
+              <Marquee>
+                <MarqueeFade side="left" />
+                <MarqueeFade side="right" />
+                <MarqueeContent>
+                  {awards.map((award) => (
+                    <MarqueeItem key={award.id} className="mx-20 h-10 w-auto">
+                      <Image
+                        src={award.logo}
+                        alt={award.alt}
+                        width={120}
+                        height={40}
+                        className="object-contain"
+                      />
+                    </MarqueeItem>
+                  ))}
+                </MarqueeContent>
+              </Marquee>
             </div>
           </div>
         </div>
       </section>
 
       {/* Testimonials Section */}
-      <section className="bg-primary-10 py-16 sm:py-20 lg:pt-[100px] lg:pb-[80px]">
+      <section className="relative bg-primary-10 py-16 sm:py-20 lg:pt-[100px] lg:pb-[80px]">
+        {/* Triangle Edge Decoration - Bottom */}
+        <div className="absolute bottom-0 left-0 w-full h-[120px] z-1 bg-white">
+          <Image
+            src="/decorations/separation-triangle.svg"
+            alt="Triangle Edge"
+            fill
+            className="object-cover"
+          />
+        </div>
         <div className="container mx-auto px-6 sm:px-10 lg:px-[100px]">
           <div className="flex flex-col items-center gap-12 sm:gap-14">
             {/* Header */}
             <div className="flex flex-col items-center gap-4">
-              <h6 className="text-sm font-normal text-primary-60 uppercase tracking-wider">
+              <h6 className="text-sm font-semibold text-primary-60 uppercase tracking-wider">
                 TESTIMONIALS
               </h6>
               <h6 className="text-lg font-semibold text-primary-100 text-center">
@@ -155,7 +205,7 @@ export default function Home() {
             </div>
 
             {/* Testimonials Carousel Placeholder */}
-            <div className="w-full max-w-[545px] h-[545px] bg-neutral-white-100 border border-primary-100 rounded-lg flex items-center justify-center">
+            <div className="w-full max-w-[545px] h-[545px] bg-neutral-white-100 border border-primary-100 rounded-lg flex items-center justify-center z-20">
               <div className="text-center space-y-4">
                 <p className="text-base text-neutral-black-100">
                   Testimonials Carousel
